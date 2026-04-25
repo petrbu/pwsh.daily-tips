@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Light Themes Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #f5f5f5;
+            color: #2a2a2a;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2a2a2a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .theme {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .theme h2 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-align: center;
+            color: #2a2a2a;
+        }
+
+        .tip-box {
+            font-size: 14px;
+        }
+
+        .box-top {
+            border: 2px solid;
+            border-bottom: none;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .box-bottom {
+            border: 2px solid;
+            border-top: none;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            padding: 2px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .label:first-child {
+            margin-top: 0;
+        }
+
+        .text {
+            margin-left: 15px;
+        }
+
+        .separator {
+            margin: 20px 0 10px 0;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Default Light */
+        .default-light .box-top,
+        .default-light .box-bottom {
+            border-color: #0066cc;
+        }
+        .default-light .box-top {
+            color: #008b8b;
+        }
+        .default-light .concept-label {
+            color: #0066cc;
+        }
+        .default-light .concept-value {
+            color: #1e1e1e;
+        }
+        .default-light .label {
+            color: #008b8b;
+        }
+        .default-light .text {
+            color: #1e1e1e;
+        }
+        .default-light .separator,
+        .default-light .footer {
+            color: #999999;
+        }
+
+        /* Nord Light */
+        .nord-light .box-top,
+        .nord-light .box-bottom {
+            border-color: rgb(94,129,172);
+        }
+        .nord-light .box-top {
+            color: rgb(94,129,172);
+        }
+        .nord-light .concept-label {
+            color: rgb(94,129,172);
+        }
+        .nord-light .concept-value {
+            color: rgb(46,52,64);
+        }
+        .nord-light .label {
+            color: rgb(143,188,187);
+        }
+        .nord-light .text {
+            color: rgb(59,66,82);
+        }
+        .nord-light .separator,
+        .nord-light .footer {
+            color: rgb(216,222,233);
+        }
+
+        /* Catppuccin Light (NEW) */
+        .catppuccin-light .box-top,
+        .catppuccin-light .box-bottom {
+            border-color: rgb(234,118,203);
+        }
+        .catppuccin-light .box-top {
+            color: rgb(234,118,203);
+        }
+        .catppuccin-light .concept-label {
+            color: rgb(234,118,203);
+        }
+        .catppuccin-light .concept-value {
+            color: rgb(76,79,105);
+        }
+        .catppuccin-light .label {
+            color: rgb(254,100,11);
+        }
+        .catppuccin-light .text {
+            color: rgb(92,95,119);
+        }
+        .catppuccin-light .separator,
+        .catppuccin-light .footer {
+            color: rgb(204,208,218);
+        }
+
+        /* Monokai Light (NEW) */
+        .monokai-light .box-top,
+        .monokai-light .box-bottom {
+            border-color: rgb(82,150,20);
+        }
+        .monokai-light .box-top {
+            color: rgb(82,150,20);
+        }
+        .monokai-light .concept-label {
+            color: rgb(82,150,20);
+        }
+        .monokai-light .concept-value {
+            color: rgb(39,40,34);
+        }
+        .monokai-light .label {
+            color: rgb(204,102,0);
+        }
+        .monokai-light .text {
+            color: rgb(39,40,34);
+        }
+        .monokai-light .separator,
+        .monokai-light .footer {
+            color: rgb(200,200,200);
+        }
+
+        .colors-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+
+        .color-swatch {
+            width: 40px;
+            height: 40px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+    <h1>Light Themes - Contrast Check</h1>
+
+    <div class="container">
+        <!-- Default Light -->
+        <div class="theme default-light">
+            <h2>Default Light</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">LSTM</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">Improved RNN with gates. Solves vanishing gradient problem.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">Remembers 'cat' after 100 words in sentence.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Like a notebook - you know what to write, erase, or keep.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+            <div class="colors-row">
+                <div class="color-swatch" style="background: #0066cc;" title="Blue"></div>
+                <div class="color-swatch" style="background: #008b8b;" title="Cyan"></div>
+            </div>
+        </div>
+
+        <!-- Nord Light -->
+        <div class="theme nord-light">
+            <h2>Nord Light</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">LSTM</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">Improved RNN with gates. Solves vanishing gradient problem.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">Remembers 'cat' after 100 words in sentence.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Like a notebook - you know what to write, erase, or keep.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+            <div class="colors-row">
+                <div class="color-swatch" style="background: rgb(94,129,172);" title="Blue"></div>
+                <div class="color-swatch" style="background: rgb(143,188,187);" title="Teal"></div>
+            </div>
+        </div>
+
+        <!-- Catppuccin Light (NEW) -->
+        <div class="theme catppuccin-light">
+            <h2>Catppuccin Latte (NEW Pink/Orange)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">LSTM</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">Improved RNN with gates. Solves vanishing gradient problem.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">Remembers 'cat' after 100 words in sentence.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Like a notebook - you know what to write, erase, or keep.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+            <div class="colors-row">
+                <div class="color-swatch" style="background: rgb(234,118,203);" title="Pink"></div>
+                <div class="color-swatch" style="background: rgb(254,100,11);" title="Orange"></div>
+            </div>
+        </div>
+
+        <!-- Monokai Light (NEW) -->
+        <div class="theme monokai-light">
+            <h2>Monokai Light (NEW Green/Orange)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">LSTM</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">Improved RNN with gates. Solves vanishing gradient problem.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">Remembers 'cat' after 100 words in sentence.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Like a notebook - you know what to write, erase, or keep.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+            <div class="colors-row">
+                <div class="color-swatch" style="background: rgb(82,150,20);" title="Green"></div>
+                <div class="color-swatch" style="background: rgb(204,102,0);" title="Orange"></div>
+            </div>
+        </div>
+    </div>
+
+    <div style="max-width: 1400px; margin: 50px auto; padding: 20px; background: #fff; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+        <h2 style="margin-bottom: 15px; color: #2a2a2a; font-size: 16px;">✅ Light Theme Contrast Analysis</h2>
+        <ul style="color: #555; font-size: 13px; line-height: 1.8; margin-left: 20px;">
+            <li><strong>Default Light:</strong> Blue/Cyan - Good contrast ✓</li>
+            <li><strong>Nord Light:</strong> Muted blue/teal - Good readability ✓</li>
+            <li><strong>Catppuccin Latte:</strong> Pink/Orange - Vibrant, distinct ✓</li>
+            <li><strong>Monokai Light:</strong> Dark green/orange - Excellent contrast ✓</li>
+        </ul>
+        <p style="margin-top: 15px; color: #888; font-size: 12px; font-style: italic;">
+            All light themes have sufficient contrast for readability on light backgrounds.
+        </p>
+    </div>
+</body>
+</html>

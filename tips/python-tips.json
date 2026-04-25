@@ -1,0 +1,54 @@
+{
+  "category": "Python Programming",
+  "language": "cs",
+  "tips": [
+    {
+      "concept": "List Comprehension",
+      "brief": "Vytvoření listu na jednom řádku. Elegantní a rychlé.",
+      "example": "[x**2 for x in range(10)] → [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+      "analogy": "Jako tovární pás - vezmi každý prvek, transformuj ho, dej do nového listu"
+    },
+    {
+      "concept": "Generator",
+      "brief": "Funkce s 'yield' místo 'return'. Lazy evaluation - generuje hodnoty na požádání.",
+      "example": "def count(): n=0; while True: yield n; n+=1 → nekonečná sekvence, ale paměťově efektivní",
+      "analogy": "Jako vodovodní kohoutek - voda teče jen když ho otočíš (ne celá nádrž najednou)"
+    },
+    {
+      "concept": "Decorator",
+      "brief": "@decorator nad funkcí. Modifikuje chování funkce bez změny jejího kódu.",
+      "example": "@timer def slow_func(): ... → automaticky měří čas běhu funkce",
+      "analogy": "Jako dárek v krabičce - funkce zůstane stejná, ale přidáš extra vrstvu"
+    },
+    {
+      "concept": "Lambda",
+      "brief": "Anonymní (jednořádková) funkce. lambda x: x**2 je jako def f(x): return x**2",
+      "example": "sorted(items, key=lambda x: x['price']) → seřadí podle ceny",
+      "analogy": "Jako rychlá poznámka místo celého dopisu - použiješ jednou a vyhodíš"
+    },
+    {
+      "concept": "Context Manager (with)",
+      "brief": "'with' zajistí, že se resource automaticky uzavře (i při chybě).",
+      "example": "with open('file.txt') as f: data = f.read() → soubor se automaticky zavře",
+      "analogy": "Jako automatické dveře - když projdeš, sami se zavřou"
+    },
+    {
+      "concept": "*args a **kwargs",
+      "brief": "*args = proměnný počet pozičních argumentů, **kwargs = keyword argumenty.",
+      "example": "def func(*args, **kwargs): ... → func(1, 2, name='John', age=30)",
+      "analogy": "*args = neomezený počet položek na pás, **kwargs = pojmenované boxy"
+    },
+    {
+      "concept": "Dictionary Comprehension",
+      "brief": "Vytvoř slovník na jednom řádku.",
+      "example": "{x: x**2 for x in range(5)} → {0:0, 1:1, 2:4, 3:9, 4:16}",
+      "analogy": "Jako list comprehension, ale pro slovníky (key:value páry)"
+    },
+    {
+      "concept": "enumerate()",
+      "brief": "Iteruj přes list a dostaneš i index.",
+      "example": "for i, val in enumerate(['a','b','c']): print(i, val) → 0 a, 1 b, 2 c",
+      "analogy": "Jako číslované řádky v textu - vidíš číslo i obsah"
+    }
+  ]
+}

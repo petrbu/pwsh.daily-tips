@@ -1,0 +1,36 @@
+{
+  "category": "Git & Version Control",
+  "language": "cs",
+  "tips": [
+    {
+      "concept": "Git Rebase",
+      "brief": "Přepíše historii commitů - sloučí větve čistěji než merge.",
+      "example": "git rebase main → aplikuje tvé commity na vrchol main větve",
+      "analogy": "Jako přepsat poznámky načisto místo jen přilepit nové stránky"
+    },
+    {
+      "concept": "Git Cherry-pick",
+      "brief": "Aplikuje konkrétní commit z jiné větve do aktuální větve.",
+      "example": "git cherry-pick abc123 → zkopíruje commit abc123 do aktuální větve",
+      "analogy": "Jako vybírat konkrétní jablka z jednoho košíku do druhého"
+    },
+    {
+      "concept": "Git Stash",
+      "brief": "Dočasně uloží necommitnuté změny. Užitečné pro rychlé přepnutí kontextu.",
+      "example": "git stash → uloží změny. git stash pop → obnoví je",
+      "analogy": "Jako dát papíry do zásuvky, když pracuješ na něčem jiném"
+    },
+    {
+      "concept": "Git Bisect",
+      "brief": "Binární vyhledávání v commitech - najde, kdy byl bug zaveden.",
+      "example": "git bisect start/good/bad → automaticky najde problematický commit",
+      "analogy": "Jako hra na teplo/zima - najdeš který commit to pokazil"
+    },
+    {
+      "concept": "Interactive Rebase",
+      "brief": "Interaktivní úprava, spojení, přeuspořádání commitů před pushnutím.",
+      "example": "git rebase -i HEAD~5 → uprav posledních 5 commitů (squash, reword, drop)",
+      "analogy": "Jako upravit koncept před publikováním - vyčistit příběh"
+    }
+  ]
+}

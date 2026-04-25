@@ -1,0 +1,13 @@
+{
+  "name": "Default Light",
+  "colors": {
+    "box": "34",
+    "header": "36",
+    "conceptLabel": "34",
+    "conceptValue": "30",
+    "sectionLabel": "36",
+    "text": "30",
+    "separator": "90",
+    "footer": "90"
+  }
+}

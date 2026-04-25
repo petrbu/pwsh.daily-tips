@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Tip Color Schemes</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            background: #1a1a1a;
+            color: #e0e0e0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #fff;
+        }
+
+        body.light h1 {
+            color: #2a2a2a;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+        }
+
+        .theme {
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 8px;
+        }
+
+        .theme h2 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            text-align: center;
+        }
+
+        .tip-box {
+            font-size: 14px;
+        }
+
+        .box-top {
+            border: 2px solid;
+            border-bottom: none;
+            border-top-left-radius: 4px;
+            border-top-right-radius: 4px;
+            padding: 10px 20px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .box-bottom {
+            border: 2px solid;
+            border-top: none;
+            border-bottom-left-radius: 4px;
+            border-bottom-right-radius: 4px;
+            padding: 2px;
+        }
+
+        .content {
+            padding: 20px;
+        }
+
+        .label {
+            font-weight: bold;
+            margin-top: 15px;
+            margin-bottom: 5px;
+        }
+
+        .label:first-child {
+            margin-top: 0;
+        }
+
+        .text {
+            margin-left: 15px;
+        }
+
+        .separator {
+            margin: 20px 0 10px 0;
+            height: 1px;
+            background: currentColor;
+        }
+
+        .footer {
+            margin-top: 10px;
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        /* Current Theme */
+        .current .box-top,
+        .current .box-bottom {
+            border-color: #5c9fd8;
+        }
+        .current .box-top {
+            color: #5ed4ff;
+        }
+        .current .concept-label {
+            color: #5c9fd8;
+        }
+        .current .concept-value {
+            color: #ffffff;
+        }
+        .current .label {
+            color: #4a9999;
+            opacity: 0.6;
+        }
+        .current .text {
+            color: #b8b8b8;
+        }
+        .current .separator,
+        .current .footer {
+            color: #6b6b6b;
+        }
+
+        /* Nord Theme */
+        .nord .box-top,
+        .nord .box-bottom {
+            border-color: #88C0D0;
+        }
+        .nord .box-top {
+            color: #88C0D0;
+        }
+        .nord .concept-label {
+            color: #88C0D0;
+        }
+        .nord .concept-value {
+            color: #ECEFF4;
+        }
+        .nord .label {
+            color: #B48EAD;
+        }
+        .nord .text {
+            color: #D8DEE9;
+        }
+        .nord .separator,
+        .nord .footer {
+            color: #4C566A;
+        }
+
+        /* Catppuccin Mocha */
+        .catppuccin .box-top,
+        .catppuccin .box-bottom {
+            border-color: #F5C2E7;
+        }
+        .catppuccin .box-top {
+            color: #F5C2E7;
+        }
+        .catppuccin .concept-label {
+            color: #F5C2E7;
+        }
+        .catppuccin .concept-value {
+            color: #CDD6F4;
+        }
+        .catppuccin .label {
+            color: #FAB387;
+        }
+        .catppuccin .text {
+            color: #BAC2DE;
+        }
+        .catppuccin .separator,
+        .catppuccin .footer {
+            color: #585B70;
+        }
+
+        /* Monokai Pro */
+        .monokai .box-top,
+        .monokai .box-bottom {
+            border-color: #A6E22E;
+        }
+        .monokai .box-top {
+            color: #A6E22E;
+        }
+        .monokai .concept-label {
+            color: #A6E22E;
+        }
+        .monokai .concept-value {
+            color: #F8F8F2;
+        }
+        .monokai .label {
+            color: #FD971F;
+        }
+        .monokai .text {
+            color: #F8F8F2;
+        }
+        .monokai .separator,
+        .monokai .footer {
+            color: #75715E;
+        }
+
+        /* Light Theme Variants */
+        body.light {
+            background: #f5f5f5;
+            color: #2a2a2a;
+        }
+
+        body.light .theme {
+            background: #ffffff;
+        }
+
+        /* Hide themes based on mode */
+        body:not(.light) .theme.light-theme {
+            display: none;
+        }
+
+        body.light .theme.dark-theme {
+            display: none;
+        }
+
+        /* Default Light */
+        .default-light .box-top,
+        .default-light .box-bottom {
+            border-color: #0066cc;
+        }
+        .default-light .box-top {
+            color: #008b8b;
+        }
+        .default-light .concept-label {
+            color: #0066cc;
+        }
+        .default-light .concept-value {
+            color: #1e1e1e;
+        }
+        .default-light .label {
+            color: #008b8b;
+        }
+        .default-light .text {
+            color: #1e1e1e;
+        }
+        .default-light .separator,
+        .default-light .footer {
+            color: #999999;
+        }
+
+        /* Nord Light */
+        .nord-light .box-top,
+        .nord-light .box-bottom {
+            border-color: #5E81AC;
+        }
+        .nord-light .box-top {
+            color: #5E81AC;
+        }
+        .nord-light .concept-label {
+            color: #5E81AC;
+        }
+        .nord-light .concept-value {
+            color: #2E3440;
+        }
+        .nord-light .label {
+            color: #8FBCBB;
+        }
+        .nord-light .text {
+            color: #3B4252;
+        }
+        .nord-light .separator,
+        .nord-light .footer {
+            color: #D8DEE9;
+        }
+
+        /* Catppuccin Latte */
+        .catppuccin-light .box-top,
+        .catppuccin-light .box-bottom {
+            border-color: #EA76CB;
+        }
+        .catppuccin-light .box-top {
+            color: #EA76CB;
+        }
+        .catppuccin-light .concept-label {
+            color: #EA76CB;
+        }
+        .catppuccin-light .concept-value {
+            color: #4c4f69;
+        }
+        .catppuccin-light .label {
+            color: #FE640B;
+        }
+        .catppuccin-light .text {
+            color: #5c5f77;
+        }
+        .catppuccin-light .separator,
+        .catppuccin-light .footer {
+            color: #ccd0da;
+        }
+
+        /* Monokai Light */
+        .monokai-light .box-top,
+        .monokai-light .box-bottom {
+            border-color: #529614;
+        }
+        .monokai-light .box-top {
+            color: #529614;
+        }
+        .monokai-light .concept-label {
+            color: #529614;
+        }
+        .monokai-light .concept-value {
+            color: #272822;
+        }
+        .monokai-light .label {
+            color: #CC6600;
+        }
+        .monokai-light .text {
+            color: #272822;
+        }
+        .monokai-light .separator,
+        .monokai-light .footer {
+            color: #c8c8c8;
+        }
+    </style>
+    <script>
+        function toggleBackground() {
+            const body = document.body;
+            const button = document.getElementById('toggleBtn');
+            body.classList.toggle('light');
+
+            if (body.classList.contains('light')) {
+                button.textContent = 'Show Dark Themes';
+            } else {
+                button.textContent = 'Show Light Themes';
+            }
+        }
+    </script>
+</head>
+<body>
+    <h1>Daily Tip Color Schemes Preview</h1>
+
+    <div style="text-align: center; margin-bottom: 30px;">
+        <button id="toggleBtn" onclick="toggleBackground()" style="padding: 10px 20px; font-size: 14px; cursor: pointer; background: #4a9; color: white; border: none; border-radius: 4px;">
+            Show Light Themes
+        </button>
+    </div>
+
+    <div class="container">
+        <!-- Current Theme -->
+        <div class="theme dark-theme current">
+            <h2>Current (Original)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nord Theme -->
+        <div class="theme dark-theme nord">
+            <h2>Nord (Cool & Professional)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catppuccin Theme -->
+        <div class="theme dark-theme catppuccin">
+            <h2>Catppuccin Mocha (Pink & Peach)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monokai Theme -->
+        <div class="theme dark-theme monokai">
+            <h2>Monokai Pro (Green & Orange)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Default Light Theme -->
+        <div class="theme light-theme default-light">
+            <h2>Default Light</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nord Light Theme -->
+        <div class="theme light-theme nord-light">
+            <h2>Nord Light</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Catppuccin Light Theme -->
+        <div class="theme light-theme catppuccin-light">
+            <h2>Catppuccin Latte (Pink & Orange)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Monokai Light Theme -->
+        <div class="theme light-theme monokai-light">
+            <h2>Monokai Light (Green & Orange)</h2>
+            <div class="tip-box">
+                <div class="box-top">┌─ Tip of the Day ─────────────────────┐</div>
+                <div class="box-bottom">
+                    <div class="content">
+                        <div class="label concept-label">Concept: <span class="concept-value">Tensor</span></div>
+
+                        <div class="label">Brief:</div>
+                        <div class="text">N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+.</div>
+
+                        <div class="label">Example:</div>
+                        <div class="text">RGB image: tensor shape (3, 224, 224) = 3 channels × height × width.</div>
+
+                        <div class="label">Analogy:</div>
+                        <div class="text">Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube.</div>
+
+                        <div class="separator"></div>
+                        <div class="footer">Machine Learning & AI • 154 tips</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

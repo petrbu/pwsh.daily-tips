@@ -1,0 +1,36 @@
+{
+  "category": "Git & Version Control",
+  "language": "en",
+  "tips": [
+    {
+      "concept": "Git Rebase",
+      "brief": "Rewrites commit history - merges branches cleaner than merge.",
+      "example": "git rebase main → applies your commits on top of main",
+      "analogy": "Like rewriting notes cleanly instead of just stapling new pages"
+    },
+    {
+      "concept": "Git Cherry-pick",
+      "brief": "Apply specific commit from another branch to current branch.",
+      "example": "git cherry-pick abc123 → copies commit abc123 to current branch",
+      "analogy": "Like picking specific apples from one basket to another"
+    },
+    {
+      "concept": "Git Stash",
+      "brief": "Temporarily saves uncommitted changes. Useful for quick context switching.",
+      "example": "git stash → saves changes. git stash pop → restores them",
+      "analogy": "Like putting papers in a drawer while you work on something else"
+    },
+    {
+      "concept": "Git Bisect",
+      "brief": "Binary search through commits to find when bug was introduced.",
+      "example": "git bisect start/good/bad → automatically finds problematic commit",
+      "analogy": "Like playing hot/cold game to find which commit broke things"
+    },
+    {
+      "concept": "Interactive Rebase",
+      "brief": "Edit, squash, reorder commits interactively before pushing.",
+      "example": "git rebase -i HEAD~5 → edit last 5 commits (squash, reword, drop)",
+      "analogy": "Like editing draft before publishing - clean up the story"
+    }
+  ]
+}

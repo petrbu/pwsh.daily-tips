@@ -1,0 +1,54 @@
+{
+  "category": "Python Programming",
+  "language": "en",
+  "tips": [
+    {
+      "concept": "List Comprehension",
+      "brief": "Create a list in one line. Elegant and fast.",
+      "example": "[x**2 for x in range(10)] → [0, 1, 4, 9, 16, 25, 36, 49, 64, 81]",
+      "analogy": "Like an assembly line - take each element, transform it, put in new list"
+    },
+    {
+      "concept": "Generator",
+      "brief": "Function with 'yield' instead of 'return'. Lazy evaluation - generates values on demand.",
+      "example": "def count(): n=0; while True: yield n; n+=1 → infinite sequence, but memory efficient",
+      "analogy": "Like a water tap - water flows only when you turn it (not entire tank at once)"
+    },
+    {
+      "concept": "Decorator",
+      "brief": "@decorator above function. Modifies function behavior without changing its code.",
+      "example": "@timer def slow_func(): ... → automatically measures function execution time",
+      "analogy": "Like a gift in a box - function stays same, but you add extra layer"
+    },
+    {
+      "concept": "Lambda",
+      "brief": "Anonymous (one-line) function. lambda x: x**2 is like def f(x): return x**2",
+      "example": "sorted(items, key=lambda x: x['price']) → sorts by price",
+      "analogy": "Like a quick note instead of full letter - use once and discard"
+    },
+    {
+      "concept": "Context Manager (with)",
+      "brief": "'with' ensures resource automatically closes (even on error).",
+      "example": "with open('file.txt') as f: data = f.read() → file closes automatically",
+      "analogy": "Like automatic doors - when you pass through, they close themselves"
+    },
+    {
+      "concept": "*args and **kwargs",
+      "brief": "*args = variable number of positional arguments, **kwargs = keyword arguments.",
+      "example": "def func(*args, **kwargs): ... → func(1, 2, name='John', age=30)",
+      "analogy": "*args = unlimited items on conveyor, **kwargs = labeled boxes"
+    },
+    {
+      "concept": "Dictionary Comprehension",
+      "brief": "Create a dictionary in one line.",
+      "example": "{x: x**2 for x in range(5)} → {0:0, 1:1, 2:4, 3:9, 4:16}",
+      "analogy": "Like list comprehension, but for dictionaries (key:value pairs)"
+    },
+    {
+      "concept": "enumerate()",
+      "brief": "Iterate over list and get index too.",
+      "example": "for i, val in enumerate(['a','b','c']): print(i, val) → 0 a, 1 b, 2 c",
+      "analogy": "Like numbered lines in text - you see both number and content"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Default Dark",
+  "colors": {
+    "box": "96",
+    "header": "96",
+    "conceptLabel": "96",
+    "conceptValue": "97",
+    "sectionLabel": "2;36",
+    "text": "37",
+    "separator": "90",
+    "footer": "90"
+  }
+}

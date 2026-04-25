@@ -1,0 +1,186 @@
+{
+  "category": "Machine Learning & AI",
+  "language": "cs",
+  "tips": [
+    {
+      "concept": "Overfitting",
+      "brief": "Model se 'naučil nazpaměť' trénovací data, ale nefunguje na nových datech.",
+      "example": "Training loss = 0.01, Validation loss = 2.5 → overfitting!",
+      "analogy": "Jako student, co se naučil konkrétní příklady nazpaměť, ale nerozumí konceptu"
+    },
+    {
+      "concept": "Bias-Variance Tradeoff",
+      "brief": "Bias = zjednodušení modelu. Variance = citlivost na data. Musíš balancovat.",
+      "example": "High bias (underfitting): přímka na parabole. High variance (overfitting): křivka přes každý bod",
+      "analogy": "Mapa: moc jednoduchá (bias) vs. tak detailní, že nevidíš les před stromy (variance)"
+    },
+    {
+      "concept": "Batch Normalization",
+      "brief": "Normalizuje aktivace mezi vrstvami. Stabilizuje a zrychluje trénování.",
+      "example": "Před: aktivace explodují/mizí. Po BatchNorm: stabilní rozsah → rychlejší konvergence",
+      "analogy": "Jako auto s tempomatem - udržuje konstantní rychlost bez ohledu na kopce"
+    },
+    {
+      "concept": "Dropout",
+      "brief": "Náhodně 'vypne' neurony během trénování. Prevence overfittingu.",
+      "example": "Dropout(0.5) → 50% neuronů náhodně vypnuto každou iteraci",
+      "analogy": "Trénink se zavázanýma očima - naučíš se spoléhat na všechny smysly, ne jen zrak"
+    },
+    {
+      "concept": "Transfer Learning",
+      "brief": "Vezmeš předtrénovaný model a dotrénuješ na svých datech. Rychlé a efektivní.",
+      "example": "ImageNet model → fine-tune na lékařské snímky (místo trénování od nuly)",
+      "analogy": "Jako když učitel fyziky začne učit chemii - má základ, jen se doučí specifika"
+    },
+    {
+      "concept": "Data Augmentation",
+      "brief": "Umělé zvětšení datasetu transformacemi (rotace, crop, flip, atd.).",
+      "example": "1 obrázek kočky → 10 variant (rotace, zoom, flip) → větší dataset",
+      "analogy": "Jako když fotíš jeden objekt z různých úhlů - máš více fotek"
+    },
+    {
+      "concept": "Early Stopping",
+      "brief": "Zastav trénování, když validation loss přestane klesat. Prevence overfittingu.",
+      "example": "Val loss klesá → klesá → roste → STOP (uložíš nejlepší model)",
+      "analogy": "Jako když hraješ poker - odejdeš když jsi v plusu, ne když prohraješ všechno"
+    },
+    {
+      "concept": "Ensemble Learning",
+      "brief": "Kombinace více modelů pro lepší predikci. Moudrost davu.",
+      "example": "3 modely: [0.7, 0.8, 0.75] → průměr 0.75 (stabilnější než jednotlivé)",
+      "analogy": "Jako když se ptáš 5 expertů a vezmeš průměr jejich odpovědí"
+    },
+    {
+      "concept": "Confusion Matrix",
+      "brief": "Tabulka ukazující TP, FP, TN, FN. Hodnotí klasifikaci.",
+      "example": "True Positive=90, False Positive=10 → Precision=90/(90+10)=0.9",
+      "analogy": "Jako report kdo hlasoval správně/špatně v kvízu"
+    },
+    {
+      "concept": "Precision vs Recall",
+      "brief": "Precision = kolik pozitivních predikcí bylo správně. Recall = kolik skutečných pozitivních jsme našli.",
+      "example": "10 psů: našel jsem 8 (recall=0.8), ale 2 kočky označil jako psy (precision=8/10=0.8)",
+      "analogy": "Precision = kvalita zásahů. Recall = pokrytí všech cílů"
+    },
+    {
+      "concept": "RNN (Recurrent Neural Network)",
+      "brief": "Neuronka s pamětí - zpracovává sekvence (text, časové řady). Každý krok využívá output z předchozího kroku.",
+      "example": "Věta 'Kočka spí' → RNN(Kočka) → hidden_state → RNN(spí, hidden_state) → predikce dalšího slova",
+      "analogy": "Jako když čteš knihu - každá věta dává smysl díky tomu, co jsi četl předtím"
+    },
+    {
+      "concept": "LSTM (Long Short-Term Memory)",
+      "brief": "Vylepšený RNN s 'gates' (zapomeň/zapamatuj). Řeší vanishing gradient problém.",
+      "example": "Text: 'Kočka, která byla...(100 slov)...spí' → LSTM si pamatuje 'kočka' i po 100 slovech",
+      "analogy": "Jako sešit s důležitými poznámkami - víš co zapsat, co vymazat, co si ponechat"
+    },
+    {
+      "concept": "CNN (Convolutional Neural Network)",
+      "brief": "Neuronka pro obrázky. Detekuje lokální vzory (hrany, tvary) pomocí filtrů/kernelů.",
+      "example": "3×3 filtr se posune přes obrázek → detekuje hrany → hlubší vrstvy: tvary → objekty",
+      "analogy": "Jako lupa na mapě - posouváš ji a hledáš vzory (řeky, silnice, města)"
+    },
+    {
+      "concept": "GAN (Generative Adversarial Network)",
+      "brief": "Dva modely: Generator (vytváří fake data) vs Discriminator (hádá real/fake). Učí se soupeřením.",
+      "example": "Generator dělá fake obrázky → Discriminator hádá → oba se zlepšují → realistické obrázky",
+      "analogy": "Jako padělatel (generator) vs detektiv (discriminator) - oba se neustále zdokonalují"
+    },
+    {
+      "concept": "Autoencoder",
+      "brief": "Neuronka, co komprimuje data (encoder) a pak je rekonstruuje (decoder). Pro kompresi/denoising.",
+      "example": "Obrázek 784 dimenzí → encoder → 32 dimenzí (latent) → decoder → 784 dimenzí zpět",
+      "analogy": "Jako když převyprávíš film (komprese) a pak ho zpětně popíšeš (rekonstrukce)"
+    },
+    {
+      "concept": "Activation Function",
+      "brief": "Nelineární funkce za každou vrstvou. Bez ní by neuronka byla jen lineární regrese.",
+      "example": "ReLU(x) = max(0,x), Sigmoid(x) = 1/(1+e^-x), Tanh(x) = (e^x-e^-x)/(e^x+e^-x)",
+      "analogy": "Jako vypínač s prahem - aktivuje se jen když je vstup dostatečně silný"
+    },
+    {
+      "concept": "Backpropagation",
+      "brief": "Zpětné šíření chyby. Chain rule počítá gradienty od outputu zpět k inputu.",
+      "example": "Output error → vrstva 3 → vrstva 2 → vrstva 1 → update všech vah podle gradientů",
+      "analogy": "Jako když opravuješ chybu v továrně - jdeš zpět po pásu a opravuješ každý krok"
+    },
+    {
+      "concept": "Learning Rate",
+      "brief": "Velikost kroku při optimalizaci. Příliš velký → přeskočíš minimum, malý → pomalý trénink.",
+      "example": "lr=0.001 (malý krok), lr=0.1 (velký krok). Adam adaptivně upravuje lr.",
+      "analogy": "Jako když hledáš dno údolí ve tmě - velké kroky jdeš rychle ale můžeš přeskočit, malé kroky = jistota"
+    },
+    {
+      "concept": "Batch Size",
+      "brief": "Počet vzorků zpracovaných před update vah. Větší batch = stabilnější, menší = rychlejší update.",
+      "example": "Batch=32 → zpracuj 32 obrázků → spočti průměrný gradient → 1 update vah",
+      "analogy": "Jako testování auta - 1 jízda (batch=1) vs průměr z 32 jízd (batch=32) = přesnější"
+    },
+    {
+      "concept": "Epoch",
+      "brief": "1 epoch = model viděl všechna trénovací data jednou. Typicky trénuješ 10-100 epoch.",
+      "example": "Dataset 1000 vzorků, batch=100 → 1 epoch = 10 batches. Training: 50 epochs.",
+      "analogy": "Jako když se učíš slovíčka - 1 epoch = projdeš celý seznam jednou"
+    },
+    {
+      "concept": "Tensor",
+      "brief": "N-dimenzionální pole čísel. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+. Základní datová struktura v ML.",
+      "example": "Obrázek RGB: tensor shape (3, 224, 224) = 3 kanály × výška × šířka. Batch obrázků: (32, 3, 224, 224)",
+      "analogy": "Scalar=bod, Vector=čára čísel, Matrix=tabulka, Tensor=kostka (nebo víc dimenzí)"
+    },
+    {
+      "concept": "Matrix Multiplication",
+      "brief": "Násobení matic: (m×n) @ (n×p) → (m×p). Řádky první × sloupce druhé. Základ neuronových sítí.",
+      "example": "Vstup (batch=32, features=128) @ Váhy (128, 64) = Output (32, 64)",
+      "analogy": "Jako když promítáš jeden prostor do druhého - transformuješ data z jedné dimenze do jiné"
+    },
+    {
+      "concept": "Broadcasting",
+      "brief": "Automatické rozšíření menšího tensoru na větší při operacích. NumPy/PyTorch feature.",
+      "example": "Tensor (32, 128) + Vector (128,) → automaticky expanduje vector na (32, 128) a sečte",
+      "analogy": "Jako když přidáš stejné koření do každého talíře - nemusíš to dělat ručně pro každý"
+    },
+    {
+      "concept": "Reshape/View",
+      "brief": "Změna tvaru tensoru bez změny dat. Počet prvků musí být stejný.",
+      "example": "Tensor (784,) → reshape(28, 28) = obrázek. Nebo (32, 3, 224, 224) → flatten → (32, 150528)",
+      "analogy": "Jako když přeskládáš karty z jedné hromádky do mřížky - stejné karty, jiné uspořádání"
+    },
+    {
+      "concept": "Gradient Descent",
+      "brief": "Optimalizační algoritmus. Iterativně pohybuj váhy směrem proti gradientu, aby loss klesal.",
+      "example": "w = w - learning_rate × gradient. Opakuj dokud loss neklesne na minimum.",
+      "analogy": "Jako sejít z kopce ve tmě - jdeš po směru největšího sklonu dolů"
+    },
+    {
+      "concept": "Loss Function",
+      "brief": "Měří jak moc se model mýlí. Trénink = minimalizuj loss. MSE pro regresi, Cross-Entropy pro klasifikaci.",
+      "example": "Predikce [0.8, 0.1, 0.1], Label [1, 0, 0] → CrossEntropy = -log(0.8) = 0.22",
+      "analogy": "Jako škála chyb - čím větší loss, tím horší predikce"
+    },
+    {
+      "concept": "Forward Pass",
+      "brief": "Průchod dat sítí vpřed: vstup → vrstvy → output. Vypočítá predikci.",
+      "example": "Image → Conv → ReLU → Pool → FC → Softmax → [0.1, 0.7, 0.2] (pravděpodobnosti tříd)",
+      "analogy": "Jako výrobní pás - vstupní materiál prochází stanicemi a vyjde finální produkt"
+    },
+    {
+      "concept": "Backward Pass",
+      "brief": "Zpětný průchod při trénování. Počítá gradienty loss funkce vůči všem váhám pomocí chain rule.",
+      "example": "Loss → dL/dOutput → dL/dWeights_layer3 → ... → dL/dWeights_layer1. Pak update vah.",
+      "analogy": "Jako vyšetřování chyby - jdeš zpět a hledáš kdo za co může"
+    },
+    {
+      "concept": "Weight Initialization",
+      "brief": "Jak nastavíš počáteční váhy ovlivňuje trénink. Xavier/He init = standard metody.",
+      "example": "Špatně: všechny váhy=0 → nic se neučí. Dobře: He init ~ N(0, sqrt(2/n)) → stabilní gradient",
+      "analogy": "Jako startovní pozice v závodě - začneš moc vzadu = těžko doběhneš, moc vepředu = diskvalifikace"
+    },
+    {
+      "concept": "Optimizer (SGD, Adam)",
+      "brief": "Algoritmus pro update vah. SGD=základní, Adam=adaptivní learning rate per parameter.",
+      "example": "SGD: w -= lr×grad. Adam: sleduje momentum i variance gradientu → rychlejší konvergence",
+      "analogy": "SGD = běž rovně dolů z kopce. Adam = pamatuj si předchozí směry a přizpůsob tempo"
+    }
+  ]
+}

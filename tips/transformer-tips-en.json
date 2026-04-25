@@ -1,0 +1,210 @@
+{
+  "category": "Transformers & Deep Learning",
+  "language": "en",
+  "tips": [
+    {
+      "concept": "Gradient",
+      "brief": "Gradient = function slope. Shows which direction to change weights to reduce error.",
+      "example": "If gradient = -10, it means 'change weight down by 10 × learning_rate'",
+      "analogy": "Gradient is like a compass pointing downhill (toward error minimum)"
+    },
+    {
+      "concept": "Vanishing Gradient",
+      "brief": "Gradient 'dies' passing through many layers: 0.5^100 ≈ 0",
+      "example": "In RNN with 100 steps: gradient = 0.5 × 0.5 × ... (100×) → nearly 0",
+      "analogy": "Like telephone game - after 100 people the message is unreadable"
+    },
+    {
+      "concept": "Attention",
+      "brief": "Each word can 'look at' all other words and select relevant ones.",
+      "example": "In 'The cat sat', word 'sat' looks back at 'cat' (the subject)",
+      "analogy": "Library: Query = 'what am I looking for?', Keys = 'what's available?', Values = 'content'"
+    },
+    {
+      "concept": "Multi-Head Attention",
+      "brief": "8-12 parallel 'views' of the sentence - each looking for different relationships.",
+      "example": "Head 1: syntax, Head 2: semantics, Head 3: context - all at once!",
+      "analogy": "Team of experts - each analyzes text from different angle simultaneously"
+    },
+    {
+      "concept": "Self-Attention",
+      "brief": "Attention where Q, K, V come from same input - sentence observes itself.",
+      "example": "'it' in 'The cat sat. It slept.' looks back at 'cat'",
+      "analogy": "Like when you read a sentence and remember what was said at the beginning"
+    },
+    {
+      "concept": "Query, Key, Value (Q, K, V)",
+      "brief": "Q = what am I looking for?, K = what do I offer?, V = what do I provide?",
+      "example": "For 'it': Q asks for subject, K from 'cat' offers 'I'm an animal', V is meaning of 'cat'",
+      "analogy": "Google search: Q = query, K = page titles, V = page content"
+    },
+    {
+      "concept": "Scaled Dot-Product",
+      "brief": "Attention score = (Q·K^T) / √d_k. Scaling stabilizes softmax.",
+      "example": "Without scaling: softmax([50, 48]) → [1.0, 0.0]. With scaling: [0.52, 0.48]",
+      "analogy": "Vote normalization - so one huge vote doesn't dominate all others"
+    },
+    {
+      "concept": "d_k (dimension of keys)",
+      "brief": "Size of vectors for Q and K in each head. d_k = d_model / num_heads",
+      "example": "BERT: d_model=768, heads=12 → d_k=64 per head",
+      "analogy": "Entire book (768 pages) divided among 12 readers (64 pages each)"
+    },
+    {
+      "concept": "Heads",
+      "brief": "Parallel attention mechanisms INSIDE one layer.",
+      "example": "12 heads run simultaneously - Head 1: syntax, Head 2: semantics, etc.",
+      "analogy": "Team of 12 experts analyzing a document in parallel"
+    },
+    {
+      "concept": "Layers",
+      "brief": "Transformer blocks stacked VERTICALLY (sequentially). Progressive processing.",
+      "example": "GPT-2: 12 layers, each contains 12 heads → total 144 attention mechanisms",
+      "analogy": "Assembly line - product goes through 12 stations in sequence"
+    },
+    {
+      "concept": "Embeddings",
+      "brief": "Converting words to number vectors. 'cat' → [0.2, -0.5, 0.8, ...] (768 numbers)",
+      "example": "Similar words have similar vectors: 'dog'≈'puppy', but 'dog'≠'car'",
+      "analogy": "GPS coordinates for words - similar words are close together"
+    },
+    {
+      "concept": "Positional Encoding",
+      "brief": "Adding position information to word in sequence (attention itself doesn't see position).",
+      "example": "'dog bit man' vs 'man bit dog' - without position they'd be the same!",
+      "analogy": "Page numbering in a book - you know what's first, second, third..."
+    },
+    {
+      "concept": "RNN (Recurrent Neural Network)",
+      "brief": "Old models - sequential processing (step by step). Output feeds back.",
+      "example": "h₁ = f(x₁), h₂ = f(x₂, h₁), h₃ = f(x₃, h₂) - must wait for each step",
+      "analogy": "Reading blindfolded - see only current word, must remember the rest"
+    },
+    {
+      "concept": "Feed-Forward Network (FFN)",
+      "brief": "Two linear layers with ReLU in between. Processes attention output.",
+      "example": "FFN(x) = ReLU(x·W₁)·W₂. Typically d_ff = 4 × d_model (768 → 3072)",
+      "analogy": "'Thinking' about what attention found"
+    },
+    {
+      "concept": "Residual Connection (Skip Connection)",
+      "brief": "output = layer(input) + input. Allows gradient to flow directly.",
+      "example": "Without residuals: gradient dies in deep networks. With them: GPT-3 has 96 layers!",
+      "analogy": "Shortcut in a maze - you can go direct, don't need to traverse all turns"
+    },
+    {
+      "concept": "Layer Normalization",
+      "brief": "Activation normalization: LayerNorm(x) = γ·(x-μ)/σ + β. Stabilizes training.",
+      "example": "Converts values to mean=0, std=1. Faster convergence.",
+      "analogy": "Like normalizing grades - so they all have same range"
+    },
+    {
+      "concept": "Softmax",
+      "brief": "Converts numbers to probabilities (sum = 1). exp(x) / sum(exp(x))",
+      "example": "softmax([2, 1, 0.1]) → [0.66, 0.24, 0.10] - sum = 1.0",
+      "analogy": "Voting: convert votes to percentages"
+    },
+    {
+      "concept": "Encoder-Decoder",
+      "brief": "Original Transformer (2017). Encoder: analyzes input. Decoder: generates output.",
+      "example": "Translation: Encoder processes 'Hello' → Decoder generates 'Bonjour'",
+      "analogy": "Interpreter: listens (encoder) then speaks (decoder)"
+    },
+    {
+      "concept": "Decoder-only (GPT)",
+      "brief": "Only decoder blocks with causal masking. Generates text left to right.",
+      "example": "GPT-2, GPT-3, GPT-4, Gemma - all are decoder-only",
+      "analogy": "Writer - writes text word by word, sees only previous context"
+    },
+    {
+      "concept": "Encoder-only (BERT)",
+      "brief": "Only encoder blocks with bidirectional attention. For classification and embeddings.",
+      "example": "BERT sees entire sentence at once (forward and backward) - good for understanding",
+      "analogy": "Analyst - reads entire document then analyzes it"
+    },
+    {
+      "concept": "Causal Masking",
+      "brief": "Mask preventing seeing future tokens. Important for decoder.",
+      "example": "When generating 'I love AI', word 'love' can't see 'AI' (that's the future)",
+      "analogy": "Like covering end of detective story - you can't see who the killer is"
+    },
+    {
+      "concept": "Context Window",
+      "brief": "Maximum sequence length model can see at once.",
+      "example": "GPT-3: 4K tokens, GPT-4: 128K tokens, Gemini: 1M tokens",
+      "analogy": "Size of your short-term memory - how much you remember at once"
+    },
+    {
+      "concept": "Token",
+      "brief": "Basic text unit. Word or part of word.",
+      "example": "'transformers' → ['transform', 'ers'] (2 tokens). 'cat' → ['cat'] (1 token)",
+      "analogy": "Syllables in language - some words are one syllable, others multiple"
+    },
+    {
+      "concept": "Emergent Behavior",
+      "brief": "Abilities model developed on its own, nobody programmed them.",
+      "example": "Head 4 learned coreference resolution - nobody told it to!",
+      "analogy": "Like when ants learn to build complex anthills - nobody planned it"
+    },
+    {
+      "concept": "Backpropagation",
+      "brief": "Algorithm for computing gradients. Propagates error backward through network.",
+      "example": "Loss at output → gradients for each layer → update all weights",
+      "analogy": "Like finding error at end of project and tracing back to where it originated"
+    },
+    {
+      "concept": "Learning Rate",
+      "brief": "Step size when updating weights. w_new = w_old - lr × gradient",
+      "example": "lr=0.0001 (small) → slow learning. lr=0.1 (large) → may diverge",
+      "analogy": "Step size walking downhill - too big and you fall"
+    },
+    {
+      "concept": "Loss Function",
+      "brief": "Measures how wrong the model is. Goal: minimize loss.",
+      "example": "Cross-entropy loss: measures difference between prediction and correct answer",
+      "analogy": "Test grade - lower loss, better model"
+    },
+    {
+      "concept": "Cross-Attention",
+      "brief": "Attention where Q and K,V come from different sources (encoder → decoder).",
+      "example": "Decoder 'looks at' encoder output: Q=decoder, K,V=encoder",
+      "analogy": "Interpreter listens to speaker (K,V) and asks 'what did that mean?' (Q)"
+    },
+    {
+      "concept": "Temperature (in sampling)",
+      "brief": "Controls randomness of generation. T=0 → deterministic, T>1 → creative.",
+      "example": "T=0.1: 'The cat sat' → 'on the mat' (predictable). T=1.5: '...in the spaceship'",
+      "analogy": "Temperature = 'boldness' - higher T = more risk with creative words"
+    },
+    {
+      "concept": "Fine-tuning",
+      "brief": "Further training pre-trained model on specific data.",
+      "example": "Take GPT-2 (general) → train on medical texts → get medical GPT",
+      "analogy": "Like when general practitioner does specialization in surgery"
+    },
+    {
+      "concept": "LoRA (Low-Rank Adaptation)",
+      "brief": "Efficient fine-tuning - train only small extra matrices, not entire model.",
+      "example": "Instead of updating all 7B parameters → update only 10M (rank matrices)",
+      "analogy": "Instead of rebuilding entire house, just replace furniture"
+    },
+    {
+      "concept": "Zero-shot Learning",
+      "brief": "Model handles task it wasn't trained on (just from description).",
+      "example": "'Translate to French: Hello' → 'Bonjour' (without translation training examples)",
+      "analogy": "Like telling someone 'try juggling' and they succeed on first try"
+    },
+    {
+      "concept": "Few-shot Learning",
+      "brief": "Give model a few examples and it understands the task.",
+      "example": "'dog→hund, cat→katt, bird→?' → 'fågel' (learned from 2 examples)",
+      "analogy": "Show classmate 3 examples and they understand the pattern"
+    },
+    {
+      "concept": "Prompt Engineering",
+      "brief": "Art of writing good instructions for LLM to get quality responses.",
+      "example": "Bad: 'what is it?'. Good: 'Explain like an expert: What is gradient descent?'",
+      "analogy": "Like learning to properly formulate questions to get the answer"
+    }
+  ]
+}

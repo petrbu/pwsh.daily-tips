@@ -1,0 +1,210 @@
+{
+  "category": "Transformers & Deep Learning",
+  "language": "cs",
+  "tips": [
+    {
+      "concept": "Gradient",
+      "brief": "Gradient = sklon funkce. Ukazuje, kterým směrem změnit váhy, aby byla chyba menší.",
+      "example": "Pokud gradient = -10, znamená to 'změň váhu dolů o 10 × learning_rate'",
+      "analogy": "Gradient je jako kompas ukazující cestu dolů z kopce (k minimu chyby)"
+    },
+    {
+      "concept": "Vanishing Gradient",
+      "brief": "Gradient 'umírá' při průchodu mnoha vrstvami: 0.5^100 ≈ 0",
+      "example": "V RNN s 100 kroky: gradient = 0.5 × 0.5 × ... (100×) → téměř 0",
+      "analogy": "Jako telefon v řetězci - po 100 lidech už je zpráva nečitelná"
+    },
+    {
+      "concept": "Attention",
+      "brief": "Každé slovo se může 'podívat' na všechna ostatní slova a vybrat relevantní.",
+      "example": "V 'The cat sat', slovo 'sat' se podívá zpět na 'cat' (podmět)",
+      "analogy": "Knihovna: Query = 'co hledám?', Keys = 'co je k dispozici?', Values = 'obsah'"
+    },
+    {
+      "concept": "Multi-Head Attention",
+      "brief": "8-12 paralelních 'pohledů' na větu - každý hledá jiné vztahy.",
+      "example": "Head 1: syntax, Head 2: sémantika, Head 3: kontext - všechny najednou!",
+      "analogy": "Tým expertů - každý analyzuje text z jiného úhlu současně"
+    },
+    {
+      "concept": "Self-Attention",
+      "brief": "Attention kde Q, K, V pocházejí ze stejného vstupu - věta pozoruje samu sebe.",
+      "example": "'it' v 'The cat sat. It slept.' se podívá zpět na 'cat'",
+      "analogy": "Jako když čteš větu a vzpomeneš si, co bylo řečeno na začátku"
+    },
+    {
+      "concept": "Query, Key, Value (Q, K, V)",
+      "brief": "Q = co hledám?, K = co nabízím?, V = co poskytuji?",
+      "example": "Pro 'it': Q ptá se na subjekt, K od 'cat' nabízí 'jsem zvíře', V je význam 'cat'",
+      "analogy": "Google search: Q = dotaz, K = titulky stránek, V = obsah stránek"
+    },
+    {
+      "concept": "Scaled Dot-Product",
+      "brief": "Attention score = (Q·K^T) / √d_k. Škálování stabilizuje softmax.",
+      "example": "Bez škálování: softmax([50, 48]) → [1.0, 0.0]. Se škálováním: [0.52, 0.48]",
+      "analogy": "Normalizace hlasování - aby jeden obrovský hlas neovládl všechny ostatní"
+    },
+    {
+      "concept": "d_k (dimension of keys)",
+      "brief": "Velikost vektorů pro Q a K v každé hlavě. d_k = d_model / num_heads",
+      "example": "BERT: d_model=768, heads=12 → d_k=64 per head",
+      "analogy": "Celá kniha (768 stran) rozdělena mezi 12 čtenářů (64 stran každý)"
+    },
+    {
+      "concept": "Heads (hlavy)",
+      "brief": "Paralelní attention mechanismy UVNITŘ jedné vrstvy.",
+      "example": "12 hlav běží současně - Head 1: syntax, Head 2: sémantika, atd.",
+      "analogy": "Tým 12 expertů, kteří analyzují dokument paralelně"
+    },
+    {
+      "concept": "Layers (vrstvy)",
+      "brief": "Transformer bloky stacked VERTIKÁLNĚ (za sebou). Postupné zpracování.",
+      "example": "GPT-2: 12 layers, každá obsahuje 12 heads → celkem 144 attention mechanismů",
+      "analogy": "Výrobní linka - produkt prochází 12 stanicemi za sebou"
+    },
+    {
+      "concept": "Embeddings",
+      "brief": "Převod slov na vektory čísel. 'kočka' → [0.2, -0.5, 0.8, ...] (768 čísel)",
+      "example": "Podobná slova mají podobné vektory: 'dog'≈'puppy', ale 'dog'≠'car'",
+      "analogy": "GPS souřadnice pro slova - podobná slova jsou blízko sebe"
+    },
+    {
+      "concept": "Positional Encoding",
+      "brief": "Přidání informace o pozici slova v sekvenci (attention sám pozici nevidí).",
+      "example": "'dog bit man' vs 'man bit dog' - bez pozice by byly stejné!",
+      "analogy": "Číslování stránek v knize - víš, co je první, druhé, třetí..."
+    },
+    {
+      "concept": "RNN (Recurrent Neural Network)",
+      "brief": "Staré modely - zpracování sekvenční (krok za krokem). Výstup se vrací zpět.",
+      "example": "h₁ = f(x₁), h₂ = f(x₂, h₁), h₃ = f(x₃, h₂) - musíš čekat na každý krok",
+      "analogy": "Čtení se zavázanýma očima - vidíš jen aktuální slovo, musíš si pamatovat zbytek"
+    },
+    {
+      "concept": "Feed-Forward Network (FFN)",
+      "brief": "Dvě lineární vrstvy s ReLU uprostřed. Zpracovává výstup z attention.",
+      "example": "FFN(x) = ReLU(x·W₁)·W₂. Typicky d_ff = 4 × d_model (768 → 3072)",
+      "analogy": "'Přemýšlení' nad tím, co attention našla"
+    },
+    {
+      "concept": "Residual Connection (Skip Connection)",
+      "brief": "output = layer(input) + input. Umožňuje gradient téct přímo.",
+      "example": "Bez residuals: gradient umírá v hlubokých sítích. S nimi: GPT-3 má 96 vrstev!",
+      "analogy": "Zkratka v bludišti - můžeš jít přímo, nemusíš procházet všechny zatáčky"
+    },
+    {
+      "concept": "Layer Normalization",
+      "brief": "Normalizace aktivací: LayerNorm(x) = γ·(x-μ)/σ + β. Stabilizuje trénování.",
+      "example": "Převede hodnoty na mean=0, std=1. Rychlejší konvergence.",
+      "analogy": "Jako když normalizuješ známky - aby měly všechny stejný rozsah"
+    },
+    {
+      "concept": "Softmax",
+      "brief": "Převádí čísla na pravděpodobnosti (součet = 1). exp(x) / sum(exp(x))",
+      "example": "softmax([2, 1, 0.1]) → [0.66, 0.24, 0.10] - součet = 1.0",
+      "analogy": "Hlasování: přepočítáš hlasy na procenta"
+    },
+    {
+      "concept": "Encoder-Decoder",
+      "brief": "Original Transformer (2017). Encoder: analyzuje vstup. Decoder: generuje výstup.",
+      "example": "Překlad: Encoder zpracuje 'Hello' → Decoder generuje 'Ahoj'",
+      "analogy": "Tlumočník: poslouchá (encoder) a pak mluví (decoder)"
+    },
+    {
+      "concept": "Decoder-only (GPT)",
+      "brief": "Jen decoder bloky s causal masking. Generuje text zleva doprava.",
+      "example": "GPT-2, GPT-3, GPT-4, Gemma - všechny jsou decoder-only",
+      "analogy": "Spisovatel - píše text slovo po slově, vidí jen předchozí kontext"
+    },
+    {
+      "concept": "Encoder-only (BERT)",
+      "brief": "Jen encoder bloky s bidirectional attention. Pro classification a embeddings.",
+      "example": "BERT vidí celou větu najednou (dopředu i zpátky) - dobrý na porozumění",
+      "analogy": "Analytik - přečte celý dokument a pak ho analyzuje"
+    },
+    {
+      "concept": "Causal Masking",
+      "brief": "Maska zabraňující vidět budoucí tokeny. Důležité pro decoder.",
+      "example": "Při generování 'I love AI', slovo 'love' nesmí vidět 'AI' (to je budoucnost)",
+      "analogy": "Jako zakrýt konec detektivky - nesmíš vidět, kdo je vrah"
+    },
+    {
+      "concept": "Context Window",
+      "brief": "Maximální délka sekvence, kterou model vidí najednou.",
+      "example": "GPT-3: 4K tokenů, GPT-4: 128K tokenů, Gemini: 1M tokenů",
+      "analogy": "Velikost tvé krátkodobé paměti - kolik si toho pamatuješ najednou"
+    },
+    {
+      "concept": "Token",
+      "brief": "Základní jednotka textu. Slovo nebo část slova.",
+      "example": "'transformers' → ['transform', 'ers'] (2 tokeny). 'cat' → ['cat'] (1 token)",
+      "analogy": "Slabiky v češtině - některá slova jsou jedna slabika, jiná více"
+    },
+    {
+      "concept": "Emergent Behavior",
+      "brief": "Schopnosti, které model vyvinul sám, nikdo je neprogramoval.",
+      "example": "Head 4 se naučil coreference resolution - nikdo mu to neřekl!",
+      "analogy": "Jako když se mravenci naučí stavět složité mraveniště - žádný to neplánoval"
+    },
+    {
+      "concept": "Backpropagation",
+      "brief": "Algoritmus pro výpočet gradientů. Šíří chybu zpátky přes síť.",
+      "example": "Loss na výstupu → gradienty pro každou vrstvu → update všech vah",
+      "analogy": "Jako když zjistíš chybu na konci projektu a musíš najít, kde vznikla"
+    },
+    {
+      "concept": "Learning Rate",
+      "brief": "Velikost kroku při updatu vah. w_new = w_old - lr × gradient",
+      "example": "lr=0.0001 (malá) → pomalé učení. lr=0.1 (velká) → může divergovat",
+      "analogy": "Velikost kroku při chůzi z kopce - příliš velký krok a spadneš"
+    },
+    {
+      "concept": "Loss Function",
+      "brief": "Měří, jak moc se model pletl. Cíl: minimalizovat loss.",
+      "example": "Cross-entropy loss: měří rozdíl mezi predikcí a správnou odpovědí",
+      "analogy": "Známka za test - čím nižší loss, tím lepší model"
+    },
+    {
+      "concept": "Cross-Attention",
+      "brief": "Attention kde Q a K,V pocházejí z různých zdrojů (encoder → decoder).",
+      "example": "Decoder se 'podívá' na encoder output: Q=decoder, K,V=encoder",
+      "analogy": "Tlumočník poslouchá mluvčího (K,V) a ptá se 'co to znamenalo?' (Q)"
+    },
+    {
+      "concept": "Temperature (v sampling)",
+      "brief": "Kontroluje náhodnost generování. T=0 → deterministické, T>1 → kreativní.",
+      "example": "T=0.1: 'The cat sat' → 'on the mat' (předvídatelné). T=1.5: '...in the spaceship'",
+      "analogy": "Teplota = 'odvážnost' - vyšší T = více riskuješ s kreativními slovy"
+    },
+    {
+      "concept": "Fine-tuning",
+      "brief": "Dotrénování předtrénovaného modelu na specifických datech.",
+      "example": "Vezmeš GPT-2 (obecný) → dotrénuješ na lékařských textech → máš medical GPT",
+      "analogy": "Jako když všeobecný lékař udělá specializaci na chirurgii"
+    },
+    {
+      "concept": "LoRA (Low-Rank Adaptation)",
+      "brief": "Efektivní fine-tuning - trénuješ jen malé matice navíc, ne celý model.",
+      "example": "Místo updatu všech 7B parametrů → updatuješ jen 10M (rank matrices)",
+      "analogy": "Místo přestavby celého domu jen vyměníš nábytek"
+    },
+    {
+      "concept": "Zero-shot Learning",
+      "brief": "Model zvládne úkol, na kterém nebyl trénován (jen z popisu).",
+      "example": "'Translate to French: Hello' → 'Bonjour' (bez trénovacích příkladů překladu)",
+      "analogy": "Jako když řeknete někomu 'zkus žonglovat' a on to zvládne napoprvé"
+    },
+    {
+      "concept": "Few-shot Learning",
+      "brief": "Dáš modelu pár příkladů a on pochopí úkol.",
+      "example": "'dog→hund, cat→katt, bird→?' → 'fågel' (naučil se z 2 příkladů)",
+      "analogy": "Ukážeš spolužákovi 3 příklady a on pochopí vzorec"
+    },
+    {
+      "concept": "Prompt Engineering",
+      "brief": "Umění psát dobré instrukce pro LLM, aby dal kvalitní odpověď.",
+      "example": "Špatně: 'co to je?'. Dobře: 'Vysvětli jako expert: Co je gradient descent?'",
+      "analogy": "Jako když se naučíš správně formulovat otázky, aby ses dostal k odpovědi"
+    }
+  ]
+}

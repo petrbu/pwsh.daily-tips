@@ -1,0 +1,186 @@
+{
+  "category": "Machine Learning & AI",
+  "language": "en",
+  "tips": [
+    {
+      "concept": "Overfitting",
+      "brief": "Model memorizes training data but fails on new data.",
+      "example": "Training loss = 0.01, Validation loss = 2.5 → overfitting!",
+      "analogy": "Like a student who memorizes specific examples but doesn't understand the concept"
+    },
+    {
+      "concept": "Bias-Variance Tradeoff",
+      "brief": "Bias = model oversimplification. Variance = sensitivity to data. Must balance both.",
+      "example": "High bias (underfitting): straight line on parabola. High variance (overfitting): curve through every point",
+      "analogy": "Map: too simple (bias) vs. so detailed you can't see the forest for the trees (variance)"
+    },
+    {
+      "concept": "Batch Normalization",
+      "brief": "Normalizes activations between layers. Stabilizes and accelerates training.",
+      "example": "Before: activations explode/vanish. After BatchNorm: stable range → faster convergence",
+      "analogy": "Like cruise control in a car - maintains constant speed regardless of hills"
+    },
+    {
+      "concept": "Dropout",
+      "brief": "Randomly disables neurons during training. Prevents overfitting.",
+      "example": "Dropout(0.5) → 50% of neurons randomly disabled each iteration",
+      "analogy": "Training blindfolded - you learn to rely on all senses, not just vision"
+    },
+    {
+      "concept": "Transfer Learning",
+      "brief": "Take a pre-trained model and fine-tune on your data. Fast and efficient.",
+      "example": "ImageNet model → fine-tune on medical images (instead of training from scratch)",
+      "analogy": "Like a physics teacher teaching chemistry - has the foundation, just learns specifics"
+    },
+    {
+      "concept": "Data Augmentation",
+      "brief": "Artificially expand dataset with transformations (rotation, crop, flip, etc.).",
+      "example": "1 cat image → 10 variants (rotation, zoom, flip) → larger dataset",
+      "analogy": "Like photographing one object from different angles - you get more photos"
+    },
+    {
+      "concept": "Early Stopping",
+      "brief": "Stop training when validation loss stops decreasing. Prevents overfitting.",
+      "example": "Val loss decreases → decreases → increases → STOP (save best model)",
+      "analogy": "Like playing poker - leave when you're ahead, not after losing everything"
+    },
+    {
+      "concept": "Ensemble Learning",
+      "brief": "Combine multiple models for better predictions. Wisdom of the crowd.",
+      "example": "3 models: [0.7, 0.8, 0.75] → average 0.75 (more stable than individual)",
+      "analogy": "Like asking 5 experts and averaging their answers"
+    },
+    {
+      "concept": "Confusion Matrix",
+      "brief": "Table showing TP, FP, TN, FN. Evaluates classification performance.",
+      "example": "True Positive=90, False Positive=10 → Precision=90/(90+10)=0.9",
+      "analogy": "Like a report showing who voted correctly/incorrectly in a quiz"
+    },
+    {
+      "concept": "Precision vs Recall",
+      "brief": "Precision = how many positive predictions were correct. Recall = how many actual positives we found.",
+      "example": "10 dogs: found 8 (recall=0.8), but labeled 2 cats as dogs (precision=8/10=0.8)",
+      "analogy": "Precision = quality of hits. Recall = coverage of all targets"
+    },
+    {
+      "concept": "RNN (Recurrent Neural Network)",
+      "brief": "Network with memory - processes sequences (text, time series). Each step uses output from previous step.",
+      "example": "Sentence 'Cat sleeps' → RNN(Cat) → hidden_state → RNN(sleeps, hidden_state) → predict next word",
+      "analogy": "Like reading a book - each sentence makes sense because of what you read before"
+    },
+    {
+      "concept": "LSTM (Long Short-Term Memory)",
+      "brief": "Improved RNN with gates (forget/remember). Solves vanishing gradient problem.",
+      "example": "Text: 'The cat that was...(100 words)...sleeps' → LSTM remembers 'cat' after 100 words",
+      "analogy": "Like a notebook with important notes - you know what to write, erase, or keep"
+    },
+    {
+      "concept": "CNN (Convolutional Neural Network)",
+      "brief": "Network for images. Detects local patterns (edges, shapes) using filters/kernels.",
+      "example": "3×3 filter slides over image → detects edges → deeper layers: shapes → objects",
+      "analogy": "Like a magnifying glass on a map - you slide it and search for patterns (rivers, roads, cities)"
+    },
+    {
+      "concept": "GAN (Generative Adversarial Network)",
+      "brief": "Two models: Generator (creates fake data) vs Discriminator (guesses real/fake). Learn by competing.",
+      "example": "Generator makes fake images → Discriminator guesses → both improve → realistic images",
+      "analogy": "Like a forger (generator) vs detective (discriminator) - both constantly improving"
+    },
+    {
+      "concept": "Autoencoder",
+      "brief": "Network that compresses data (encoder) then reconstructs it (decoder). For compression/denoising.",
+      "example": "Image 784 dims → encoder → 32 dims (latent) → decoder → 784 dims back",
+      "analogy": "Like retelling a movie (compression) then describing it back (reconstruction)"
+    },
+    {
+      "concept": "Activation Function",
+      "brief": "Nonlinear function after each layer. Without it, network would be just linear regression.",
+      "example": "ReLU(x) = max(0,x), Sigmoid(x) = 1/(1+e^-x), Tanh(x) = (e^x-e^-x)/(e^x+e^-x)",
+      "analogy": "Like a threshold switch - activates only when input is strong enough"
+    },
+    {
+      "concept": "Backpropagation",
+      "brief": "Backward error propagation. Chain rule computes gradients from output back to input.",
+      "example": "Output error → layer 3 → layer 2 → layer 1 → update all weights by gradients",
+      "analogy": "Like fixing an error in a factory - go back along the line and fix each step"
+    },
+    {
+      "concept": "Learning Rate",
+      "brief": "Step size during optimization. Too large → overshoot minimum, too small → slow training.",
+      "example": "lr=0.001 (small step), lr=0.1 (large step). Adam adaptively adjusts lr.",
+      "analogy": "Like finding valley bottom in darkness - big steps are fast but may overshoot, small steps = certainty"
+    },
+    {
+      "concept": "Batch Size",
+      "brief": "Number of samples processed before updating weights. Larger batch = more stable, smaller = faster update.",
+      "example": "Batch=32 → process 32 images → compute average gradient → 1 weight update",
+      "analogy": "Like car testing - 1 drive (batch=1) vs average of 32 drives (batch=32) = more accurate"
+    },
+    {
+      "concept": "Epoch",
+      "brief": "1 epoch = model saw all training data once. Typically train 10-100 epochs.",
+      "example": "Dataset 1000 samples, batch=100 → 1 epoch = 10 batches. Training: 50 epochs.",
+      "analogy": "Like learning vocabulary - 1 epoch = go through entire list once"
+    },
+    {
+      "concept": "Tensor",
+      "brief": "N-dimensional array of numbers. Scalar=0D, Vector=1D, Matrix=2D, Tensor=3D+. Core ML data structure.",
+      "example": "RGB image: tensor shape (3, 224, 224) = 3 channels × height × width. Batch: (32, 3, 224, 224)",
+      "analogy": "Scalar=point, Vector=line of numbers, Matrix=table, Tensor=cube (or more dimensions)"
+    },
+    {
+      "concept": "Matrix Multiplication",
+      "brief": "Matrix multiplication: (m×n) @ (n×p) → (m×p). Rows of first × columns of second. Foundation of neural networks.",
+      "example": "Input (batch=32, features=128) @ Weights (128, 64) = Output (32, 64)",
+      "analogy": "Like projecting one space into another - transforming data from one dimension to another"
+    },
+    {
+      "concept": "Broadcasting",
+      "brief": "Automatic expansion of smaller tensor to larger during operations. NumPy/PyTorch feature.",
+      "example": "Tensor (32, 128) + Vector (128,) → automatically expands vector to (32, 128) and adds",
+      "analogy": "Like adding same spice to every plate - you don't have to do it manually for each"
+    },
+    {
+      "concept": "Reshape/View",
+      "brief": "Change tensor shape without changing data. Number of elements must stay same.",
+      "example": "Tensor (784,) → reshape(28, 28) = image. Or (32, 3, 224, 224) → flatten → (32, 150528)",
+      "analogy": "Like rearranging cards from one pile into a grid - same cards, different arrangement"
+    },
+    {
+      "concept": "Gradient Descent",
+      "brief": "Optimization algorithm. Iteratively move weights opposite to gradient to decrease loss.",
+      "example": "w = w - learning_rate × gradient. Repeat until loss reaches minimum.",
+      "analogy": "Like descending a hill in darkness - go in direction of steepest slope down"
+    },
+    {
+      "concept": "Loss Function",
+      "brief": "Measures how wrong the model is. Training = minimize loss. MSE for regression, Cross-Entropy for classification.",
+      "example": "Prediction [0.8, 0.1, 0.1], Label [1, 0, 0] → CrossEntropy = -log(0.8) = 0.22",
+      "analogy": "Like an error scale - higher loss, worse prediction"
+    },
+    {
+      "concept": "Forward Pass",
+      "brief": "Data flow through network: input → layers → output. Computes prediction.",
+      "example": "Image → Conv → ReLU → Pool → FC → Softmax → [0.1, 0.7, 0.2] (class probabilities)",
+      "analogy": "Like an assembly line - raw material goes through stations and out comes final product"
+    },
+    {
+      "concept": "Backward Pass",
+      "brief": "Backward pass during training. Computes gradients of loss function with respect to all weights using chain rule.",
+      "example": "Loss → dL/dOutput → dL/dWeights_layer3 → ... → dL/dWeights_layer1. Then update weights.",
+      "analogy": "Like investigating an error - go backwards and find who's responsible for what"
+    },
+    {
+      "concept": "Weight Initialization",
+      "brief": "How you set initial weights affects training. Xavier/He init = standard methods.",
+      "example": "Bad: all weights=0 → nothing learns. Good: He init ~ N(0, sqrt(2/n)) → stable gradient",
+      "analogy": "Like starting position in a race - start too far back = hard to catch up, too far ahead = disqualified"
+    },
+    {
+      "concept": "Optimizer (SGD, Adam)",
+      "brief": "Algorithm for updating weights. SGD=basic, Adam=adaptive learning rate per parameter.",
+      "example": "SGD: w -= lr×grad. Adam: tracks momentum and variance of gradient → faster convergence",
+      "analogy": "SGD = run straight down hill. Adam = remember previous directions and adapt pace"
+    }
+  ]
+}
